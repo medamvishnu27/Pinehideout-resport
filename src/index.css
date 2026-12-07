@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
+    color-scheme: dark;
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -20,20 +22,20 @@
   font-family: var(--font-mono);
 }
 
-/* Custom subtle scrollbar */
+/* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4efe6;
+  background: #0d1813;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c2baad;
+  background: #284235;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9d9485;
+  background: #3a5e4c;
 }
 
 /* Respect reduced motion */

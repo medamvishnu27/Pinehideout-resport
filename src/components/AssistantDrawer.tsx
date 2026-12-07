@@ -257,27 +257,27 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
       case 'document-retrieval-connected-and-tested':
         return {
           label: 'Document retrieval connected and tested',
-          classes: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-          dot: 'bg-emerald-600',
+          classes: 'bg-emerald-950/70 text-emerald-200 border-emerald-700/50',
+          dot: 'bg-emerald-400',
         };
       case 'sample-data-assistant':
         return {
           label: 'Sample-data assistant',
-          classes: 'bg-blue-50 text-blue-900 border-blue-200',
-          dot: 'bg-blue-600',
+          classes: 'bg-sky-950/70 text-sky-200 border-sky-700/50',
+          dot: 'bg-sky-400',
         };
       case 'retrieval-unavailable-error':
         return {
           label: 'Retrieval unavailable because of an error',
-          classes: 'bg-rose-50 text-rose-900 border-rose-300',
-          dot: 'bg-rose-600',
+          classes: 'bg-rose-950/70 text-rose-200 border-rose-700/50',
+          dot: 'bg-rose-400',
         };
       case 'knowledge-base-not-connected':
       default:
         return {
           label: 'Knowledge base not connected',
-          classes: 'bg-amber-50 text-amber-900 border-amber-300',
-          dot: 'bg-amber-600',
+          classes: 'bg-amber-950/70 text-amber-200 border-amber-700/50',
+          dot: 'bg-amber-400',
         };
     }
   };
@@ -287,27 +287,27 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-xs flex justify-end transition-opacity">
-      <div className="w-full max-w-lg bg-[#fbf9f4] h-full shadow-2xl flex flex-col border-l border-[#1a3428]/15 animate-in slide-in-from-right duration-300">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-black/65 backdrop-blur-xs flex justify-end transition-opacity">
+      <div className="w-full max-w-lg bg-[#0e1914] text-[#ede7dc] h-full shadow-2xl flex flex-col border-l border-white/10 animate-in slide-in-from-right duration-300">
         
         {/* Top Header */}
-        <div className="px-5 py-4 bg-[#14231b] text-[#fbf9f4] flex items-center justify-between border-b border-[#234636]">
+        <div className="px-5 py-4 bg-[#08100c] text-[#f4efe6] flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#1a3428] border border-[#c67d4e]/40 flex items-center justify-center text-[#c67d4e]">
+            <div className="w-8 h-8 rounded-full bg-[#162720] border border-[#d4895a]/40 flex items-center justify-center text-[#d4895a]">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-serif text-lg font-semibold tracking-tight text-[#fbf9f4]">
+              <h2 className="font-serif text-lg font-semibold tracking-tight text-[#f4efe6]">
                 Property & Trek Assistant
               </h2>
-              <p className="text-[11px] text-[#c2baad]">
+              <p className="text-[11px] text-[#9c9486]">
                 Pine Hideout V0 Concierge & Trail Prototype
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#c2baad] hover:text-white rounded-md hover:bg-[#234636] transition-colors cursor-pointer"
+            className="p-1.5 text-[#9c9486] hover:text-white rounded-md hover:bg-[#162720] transition-colors cursor-pointer"
             aria-label="Close assistant"
           >
             <X className="w-5 h-5" />
@@ -315,7 +315,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
         </div>
 
         {/* 4-State RAG & Retrieval Status Indicator Bar */}
-        <div className="px-4 py-2 bg-[#f4efe6] border-b border-[#1a3428]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+        <div className="px-4 py-2 bg-[#111e18] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
           <div className="flex items-center gap-2">
             <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs border font-medium text-[11px] ${activeBadge.classes}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${activeBadge.dot}`} />
@@ -326,10 +326,10 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
           <button
             onClick={handleRunRagTest}
             disabled={isLoading}
-            className="self-start sm:self-auto text-[11px] font-medium text-[#1a3428] hover:text-[#c67d4e] underline underline-offset-2 flex items-center gap-1 cursor-pointer disabled:opacity-50"
+            className="self-start sm:self-auto text-[11px] font-medium text-[#ede7dc] hover:text-[#d4895a] underline underline-offset-2 flex items-center gap-1 cursor-pointer disabled:opacity-50"
             title="Demonstrate retrieval with test document containing distinctive fictional fact"
           >
-            <FileText className="w-3.5 h-3.5 text-[#c67d4e]" />
+            <FileText className="w-3.5 h-3.5 text-[#d4895a]" />
             <span>Test Document Retrieval</span>
           </button>
         </div>
@@ -338,8 +338,8 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           
           {/* Sample Status Notice */}
-          <div className="p-3 bg-[#eadecb]/40 border border-[#c67d4e]/30 rounded-sm text-[11px] text-[#554e43] leading-relaxed">
-            <p className="font-medium text-[#1a3428] mb-0.5">Content Status: sample</p>
+          <div className="p-3 bg-[#162720] border border-[#d4895a]/30 rounded-sm text-[11px] text-[#c8c0b2] leading-relaxed">
+            <p className="font-medium text-[#f4efe6] mb-0.5">Content Status: sample</p>
             <p>
               Room rates are sample figures in Indian Rupee (INR / ₹). Taxes are not configured. Current trail conditions are not verified; always consult local mountain guides.
             </p>
@@ -353,7 +353,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                 className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-6 h-6 rounded-full bg-[#1a3428] text-[#c67d4e] flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-[#162720] border border-[#d4895a]/30 text-[#d4895a] flex items-center justify-center shrink-0 mt-0.5 text-xs">
                     <Sparkles className="w-3.5 h-3.5" />
                   </div>
                 )}
@@ -361,20 +361,20 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                 <div
                   className={`max-w-[85%] rounded-md px-3.5 py-2.5 text-xs leading-relaxed ${
                     isUser
-                      ? 'bg-[#1a3428] text-[#fbf9f4]'
+                      ? 'bg-[#d4895a] text-[#0b1410] font-medium'
                       : msg.isError
-                      ? 'bg-rose-50 text-rose-900 border border-rose-200'
-                      : 'bg-white text-[#1e2320] border border-[#1a3428]/10 shadow-2xs'
+                      ? 'bg-rose-950/60 text-rose-200 border border-rose-700/50'
+                      : 'bg-[#162720] text-[#ede7dc] border border-white/10 shadow-sm'
                   }`}
                 >
                   <div className="whitespace-pre-wrap">{msg.text}</div>
 
                   {/* Strictly Render Source labels only when corresponding tool or retrieval was used */}
                   {msg.sources && msg.sources.length > 0 && !isUser && (
-                    <div className="mt-2.5 pt-2 border-t border-[#1a3428]/10 flex flex-wrap items-center gap-1.5 text-[10px] text-[#706757]">
-                      <span className="font-semibold text-[#1a3428]">Source:</span>
+                    <div className="mt-2.5 pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5 text-[10px] text-[#9c9486]">
+                      <span className="font-semibold text-[#f4efe6]">Source:</span>
                       {msg.sources.map((src, i) => (
-                        <span key={i} className="inline-block bg-[#f4efe6] px-1.5 py-0.5 rounded-xs text-[#554e43] font-mono border border-[#1a3428]/10">
+                        <span key={i} className="inline-block bg-[#0b1410] px-1.5 py-0.5 rounded-xs text-[#c8c0b2] font-mono border border-white/10">
                           {src}
                         </span>
                       ))}
@@ -383,7 +383,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
 
                   <div
                     className={`mt-1 text-[10px] text-right ${
-                      isUser ? 'text-[#e8dfcf]/70' : 'text-[#9c9384]'
+                      isUser ? 'text-[#0b1410]/70' : 'text-[#9c9486]'
                     }`}
                   >
                     {msg.timestamp}
@@ -391,7 +391,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                 </div>
 
                 {isUser && (
-                  <div className="w-6 h-6 rounded-full bg-[#c67d4e] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-[#243c30] text-[#f4efe6] flex items-center justify-center shrink-0 mt-0.5 text-xs">
                     <User className="w-3.5 h-3.5" />
                   </div>
                 )}
@@ -400,15 +400,15 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
           })}
 
           {isLoading && (
-            <div className="flex gap-2.5 items-center text-xs text-[#706757]">
-              <div className="w-6 h-6 rounded-full bg-[#1a3428] text-[#c67d4e] flex items-center justify-center shrink-0 text-xs">
+            <div className="flex gap-2.5 items-center text-xs text-[#9c9486]">
+              <div className="w-6 h-6 rounded-full bg-[#162720] border border-[#d4895a]/30 text-[#d4895a] flex items-center justify-center shrink-0 text-xs">
                 <Sparkles className="w-3.5 h-3.5 animate-spin" />
               </div>
-              <div className="bg-white border border-[#1a3428]/10 rounded-md px-3.5 py-2 shadow-2xs flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#c67d4e] rounded-full animate-bounce" />
-                <span className="w-1.5 h-1.5 bg-[#c67d4e] rounded-full animate-bounce [animation-delay:0.2s]" />
-                <span className="w-1.5 h-1.5 bg-[#c67d4e] rounded-full animate-bounce [animation-delay:0.4s]" />
-                <span className="ml-2 text-[11px] text-[#706757]">Querying structured functions & test fixtures...</span>
+              <div className="bg-[#162720] border border-white/10 rounded-md px-3.5 py-2 shadow-sm flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-[#d4895a] rounded-full animate-bounce" />
+                <span className="w-1.5 h-1.5 bg-[#d4895a] rounded-full animate-bounce [animation-delay:0.2s]" />
+                <span className="w-1.5 h-1.5 bg-[#d4895a] rounded-full animate-bounce [animation-delay:0.4s]" />
+                <span className="ml-2 text-[11px] text-[#c8c0b2]">Querying structured functions & test fixtures...</span>
               </div>
             </div>
           )}
@@ -417,8 +417,8 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
         </div>
 
         {/* Suggested Queries */}
-        <div className="px-4 py-2 bg-[#f4efe6] border-t border-[#1a3428]/10">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#706757] mb-1.5">
+        <div className="px-4 py-2 bg-[#111e18] border-t border-white/10">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#9c9486] mb-1.5">
             Suggested Sample Inquiries
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -427,7 +427,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                 key={idx}
                 onClick={() => handleSend(q)}
                 disabled={isLoading}
-                className="text-[11px] text-[#1a3428] bg-white hover:bg-[#eadecb] border border-[#1a3428]/15 px-2.5 py-1 rounded-full transition-colors text-left cursor-pointer disabled:opacity-50"
+                className="text-[11px] text-[#ede7dc] bg-[#162720] hover:bg-[#1e352b] border border-white/10 px-2.5 py-1 rounded-full transition-colors text-left cursor-pointer disabled:opacity-50"
               >
                 {q}
               </button>
@@ -436,7 +436,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
         </div>
 
         {/* Input Bar & Staff Contact Option */}
-        <div className="p-3 bg-white border-t border-[#1a3428]/15">
+        <div className="p-3 bg-[#08100c] border-t border-white/10">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -450,12 +450,12 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about sample cabins in INR, treks, draft policies..."
               disabled={isLoading}
-              className="flex-1 text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-md focus:outline-none focus:border-[#1a3428] text-[#1e2320]"
+              className="flex-1 text-xs px-3 py-2.5 bg-[#111e18] border border-[#2a4236] rounded-md focus:outline-none focus:border-[#d4895a] text-[#f4efe6] placeholder:text-[#7a7367]"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="p-2.5 bg-[#1a3428] text-[#fbf9f4] rounded-md hover:bg-[#12241b] transition-colors disabled:opacity-40 cursor-pointer"
+              className="p-2.5 bg-[#d4895a] text-[#0b1410] rounded-md hover:bg-[#e0986a] transition-colors disabled:opacity-40 cursor-pointer"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />
@@ -463,12 +463,12 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
           </form>
 
           {/* Fallback Staff Contact Action */}
-          <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#706757]">
+          <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#9c9486]">
             <button
               onClick={() => setShowHostModal(true)}
-              className="flex items-center gap-1 hover:text-[#1a3428] underline underline-offset-2 cursor-pointer font-medium"
+              className="flex items-center gap-1 hover:text-[#f4efe6] underline underline-offset-2 cursor-pointer font-medium"
             >
-              <PhoneCall className="w-3 h-3 text-[#c67d4e]" />
+              <PhoneCall className="w-3 h-3 text-[#d4895a]" />
               Simulate Host Desk Message
             </button>
             {onStartBooking && (
@@ -477,7 +477,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                   onClose();
                   onStartBooking();
                 }}
-                className="text-[#c67d4e] hover:text-[#a05a2f] font-medium cursor-pointer"
+                className="text-[#d4895a] hover:text-[#e0986a] font-medium cursor-pointer"
               >
                 Open Demo Booking →
               </button>
@@ -489,30 +489,30 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
 
       {/* Simulated Resident Host Message Modal */}
       {showHostModal && (
-        <div className="fixed inset-0 z-60 bg-black/50 flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#fbf9f4] rounded-md border border-[#1a3428]/20 p-6 shadow-xl animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#1a3428]/10">
+        <div className="fixed inset-0 z-60 bg-black/75 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-[#111e18] text-[#ede7dc] rounded-md border border-white/15 p-6 shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-[#c67d4e]" />
-                <h3 className="font-serif text-lg font-semibold text-[#12241b]">
+                <PhoneCall className="w-4 h-4 text-[#d4895a]" />
+                <h3 className="font-serif text-lg font-semibold text-[#f4efe6]">
                   Resident Host Desk (Simulated Demo)
                 </h3>
               </div>
               <button
                 onClick={() => setShowHostModal(false)}
-                className="text-stone-400 hover:text-stone-700 p-1"
+                className="text-[#9c9486] hover:text-white p-1 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#554e43] mb-4">
+            <p className="text-xs text-[#c8c0b2] mb-4">
               Demo message simulation. Submitting this form tests the UI acknowledgment; no actual email is transmitted and no staff receives this alert.
             </p>
 
             <form onSubmit={handleHostSubmit} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-medium text-[#1e2320] mb-1">
+                <label className="block text-[11px] font-medium text-[#ede7dc] mb-1">
                   Name (Demo)
                 </label>
                 <input
@@ -521,12 +521,12 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                   placeholder="e.g. Julian Hayes"
                   value={hostForm.name}
                   onChange={(e) => setHostForm({ ...hostForm, name: e.target.value })}
-                  className="w-full text-xs px-3 py-2 bg-white border border-[#1a3428]/20 rounded-md focus:outline-none focus:border-[#1a3428]"
+                  className="w-full text-xs px-3 py-2 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-md focus:outline-none focus:border-[#d4895a]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-[#1e2320] mb-1">
+                <label className="block text-[11px] font-medium text-[#ede7dc] mb-1">
                   Inquiry
                 </label>
                 <textarea
@@ -535,7 +535,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                   placeholder="e.g. Inquiring about sunrise trek guide availability..."
                   value={hostForm.inquiry}
                   onChange={(e) => setHostForm({ ...hostForm, inquiry: e.target.value })}
-                  className="w-full text-xs px-3 py-2 bg-white border border-[#1a3428]/20 rounded-md focus:outline-none focus:border-[#1a3428]"
+                  className="w-full text-xs px-3 py-2 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-md focus:outline-none focus:border-[#d4895a]"
                 />
               </div>
 
@@ -543,18 +543,18 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowHostModal(false)}
-                  className="px-3 py-1.5 text-xs text-[#554e43] hover:text-[#1a3428]"
+                  className="px-3 py-1.5 text-xs text-[#c8c0b2] hover:text-[#f4efe6] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={hostSent}
-                  className="px-4 py-2 text-xs font-medium text-white bg-[#1a3428] hover:bg-[#12241b] rounded-md transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-semibold text-[#0b1410] bg-[#d4895a] hover:bg-[#e0986a] rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   {hostSent ? (
                     <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0b1410]" />
                       Simulating Receipt...
                     </>
                   ) : (

@@ -122,18 +122,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbf9f4] text-[#1e2320]">
+    <div className="min-h-screen flex flex-col bg-[#0b1410] text-[#ede7dc]">
       
       {/* Top Banner Notice */}
-      <aside aria-label="Demo Prototype Notice" className="bg-[#12241b] text-[#ede5d6] px-4 py-2 text-[11px] border-b border-[#234636]">
+      <aside aria-label="Demo Prototype Notice" className="bg-[#08100c] text-[#d8d0c2] px-4 py-2 text-[11px] border-b border-[#1f362a]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Info className="w-3.5 h-3.5 text-[#c67d4e] shrink-0" />
+            <Info className="w-3.5 h-3.5 text-[#d4895a] shrink-0" />
             <p className="truncate">
-              <strong>Pine Hideout V0:</strong> Interactive hospitality prototype with complete demo booking journey & AI assistant.
+              <strong className="text-[#f4efe6]">Pine Hideout V0:</strong> Interactive hospitality prototype with complete demo booking journey & AI assistant.
             </p>
           </div>
-          <span className="font-mono text-[10px] text-[#c67d4e] tracking-wider uppercase shrink-0 hidden sm:inline">
+          <span className="font-mono text-[10px] text-[#d4895a] tracking-wider uppercase shrink-0 hidden sm:inline">
             Status: sample (Currency: {CURRENCY.code})
           </span>
         </div>
@@ -211,10 +211,10 @@ export default function App() {
       <aside aria-label="Quick AI Assistant launcher" className="fixed bottom-5 right-5 z-40">
         <button
           onClick={() => setAssistantOpen(true)}
-          className="flex items-center gap-2 px-4 py-3 bg-[#1a3428] hover:bg-[#12241b] text-white rounded-full shadow-xl border border-[#c67d4e]/40 transition-all cursor-pointer group hover:scale-105"
+          className="flex items-center gap-2 px-4 py-3 bg-[#162720] hover:bg-[#1e352b] text-[#f4efe6] rounded-full shadow-xl border border-[#d4895a]/45 transition-all cursor-pointer group hover:scale-105"
           aria-label="Open Property and Trek Assistant"
         >
-          <Sparkles className="w-4 h-4 text-[#c67d4e] group-hover:rotate-12 transition-transform" />
+          <Sparkles className="w-4 h-4 text-[#d4895a] group-hover:rotate-12 transition-transform" />
           <span className="text-xs font-semibold tracking-wide">Property & Trek Guide</span>
         </button>
       </aside>

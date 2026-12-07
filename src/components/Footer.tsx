@@ -15,23 +15,23 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssistant }) => {
   return (
-    <footer className="bg-[#14231b] text-[#ede5d6] border-t border-[#234636] pt-14 pb-12 mt-20">
+    <footer className="bg-[#08100c] text-[#ede7dc] border-t border-white/10 pt-14 pb-12 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Disclaimer Banner */}
-        <div className="mb-10 p-4 bg-[#1a3428]/80 border border-[#2d5843] rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#d3c8b4]">
+        <div className="mb-10 p-4 bg-[#111e18] border border-[#243c30] rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#c8c0b2]">
           <div className="flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-[#c67d4e] shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 text-[#d4895a] shrink-0 mt-0.5" />
             <p>
-              <strong className="text-[#f5f0e6] font-medium">Demo Notice:</strong> {PROPERTY_CONFIG.brand.demoNotice}. {PROPERTY_CONFIG.brand.unconfirmedNotice}
+              <strong className="text-[#f4efe6] font-medium">Demo Notice:</strong> {PROPERTY_CONFIG.brand.demoNotice}. {PROPERTY_CONFIG.brand.unconfirmedNotice}
             </p>
           </div>
-          <span className="text-[#c67d4e] font-mono text-[11px] uppercase tracking-wider shrink-0">
+          <span className="text-[#d4895a] font-mono text-[11px] uppercase tracking-wider shrink-0">
             Version 0 Prototype
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#234636]/60">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           
           {/* Brand Info */}
           <div className="md:col-span-1">

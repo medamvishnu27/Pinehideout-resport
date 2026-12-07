@@ -22,40 +22,40 @@ export const GalleryView: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       
       {/* Header */}
-      <div className="border-b border-[#1a3428]/10 pb-8">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#706757] mb-2">
+      <div className="border-b border-white/10 pb-8">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#9c9486] mb-2">
           <span>Visual Archive</span>
           <span aria-hidden="true">·</span>
           <span>Regional Himalayan Landscape</span>
           <span aria-hidden="true">·</span>
           <span>Illustrative Room Concepts</span>
         </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#12241b] tracking-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#f4efe6] tracking-tight">
           Himalayan Mountain & Property Gallery
         </h1>
-        <p className="text-sm sm:text-base text-[#554e43] mt-2 max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base text-[#c8c0b2] mt-2 max-w-3xl leading-relaxed">
           Curated Himalayan photography documenting regional pine and deodar forests, high-altitude ridgelines, mountain hamlets, and clearly labelled illustrative room interior concepts.
         </p>
 
         {/* Demo Disclaimer */}
-        <div className="mt-4 p-3 bg-[#f4efe6] border border-[#1a3428]/15 rounded-sm flex items-start gap-2.5 text-xs text-[#554e43]">
-          <Info className="w-4 h-4 text-[#c67d4e] shrink-0 mt-0.5" />
+        <div className="mt-4 p-3 bg-[#111e18] border border-white/10 rounded-sm flex items-start gap-2.5 text-xs text-[#c8c0b2]">
+          <Info className="w-4 h-4 text-[#d4895a] shrink-0 mt-0.5" />
           <p>
-            <strong>Image Categorization & Attribution:</strong> Destination photographs depict authentic regional Western Himalayan landscapes for context. Room images are clearly labelled illustrative concepts and do not depict constructed Pine Hideout property.
+            <strong className="text-[#f4efe6]">Image Categorization & Attribution:</strong> Destination photographs depict authentic regional Western Himalayan landscapes for context. Room images are clearly labelled illustrative concepts and do not depict constructed Pine Hideout property.
           </p>
         </div>
       </div>
 
       {/* Category Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#1a3428]/10">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/10">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
             className={`px-4 py-2 text-xs font-medium rounded-sm whitespace-nowrap transition-colors cursor-pointer ${
               selectedCategory === cat
-                ? 'bg-[#1a3428] text-white'
-                : 'bg-white text-[#554e43] hover:text-[#12241b] border border-[#1a3428]/10'
+                ? 'bg-[#d4895a] text-[#0b1410] font-semibold'
+                : 'bg-[#111e18] text-[#c8c0b2] hover:text-[#f4efe6] border border-white/10'
             }`}
           >
             {cat === 'all' ? 'All Visuals' : cat}
@@ -69,7 +69,7 @@ export const GalleryView: React.FC = () => {
           <div
             key={item.id}
             onClick={() => setActiveLightboxItem(item)}
-            className="group relative bg-white border border-[#1a3428]/15 rounded-sm overflow-hidden cursor-pointer shadow-2xs hover:shadow-md transition-all"
+            className="group relative bg-[#111e18] border border-white/10 rounded-sm overflow-hidden cursor-pointer shadow-lg hover:border-[#d4895a]/45 transition-all"
           >
             <ImageWithFallback
               src={item.image}
@@ -78,24 +78,24 @@ export const GalleryView: React.FC = () => {
               aspectRatioClass="aspect-[4/3]"
             />
             
-            <div className="p-4 bg-white border-t border-[#1a3428]/10 flex items-start justify-between gap-3">
+            <div className="p-4 bg-[#111e18] border-t border-white/10 flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#c67d4e]">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#d4895a]">
                     {item.category}
                   </span>
-                  <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 bg-[#f4efe6] text-[#706757] rounded-xs border border-[#1a3428]/10">
+                  <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 bg-[#162720] text-[#c8c0b2] rounded-xs border border-white/10">
                     {item.type === 'destination' ? 'Regional Scenery' : 'Sample Room'}
                   </span>
                 </div>
-                <h3 className="font-serif text-base font-semibold text-[#12241b] group-hover:text-[#c67d4e] transition-colors">
+                <h3 className="font-serif text-base font-semibold text-[#f4efe6] group-hover:text-[#d4895a] transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-[11px] text-[#706757] mt-1 line-clamp-1">
+                <p className="text-[11px] text-[#9c9486] mt-1 line-clamp-1">
                   {item.caption}
                 </p>
               </div>
-              <ZoomIn className="w-4 h-4 text-[#706757] group-hover:text-[#1a3428] shrink-0 mt-1" />
+              <ZoomIn className="w-4 h-4 text-[#9c9486] group-hover:text-[#d4895a] shrink-0 mt-1" />
             </div>
           </div>
         ))}

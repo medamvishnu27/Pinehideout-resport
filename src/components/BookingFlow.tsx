@@ -386,20 +386,20 @@ END:VCALENDAR`;
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       
       {/* 1. Mandatory Demo Booking Banner */}
-      <div className="mb-8 p-3.5 bg-[#eadecb] border border-[#c67d4e]/40 rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#554e43]">
+      <div className="mb-8 p-3.5 bg-[#162720] border border-[#d4895a]/35 rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#c8c0b2]">
         <div className="flex items-center gap-2">
-          <Info className="w-4 h-4 text-[#c67d4e] shrink-0" />
-          <span className="font-semibold text-[#1a3428]">
+          <Info className="w-4 h-4 text-[#d4895a] shrink-0" />
+          <span className="font-semibold text-[#f4efe6]">
             {PROPERTY_CONFIG.brand.demoNotice}
           </span>
         </div>
-        <span className="text-[11px] font-mono text-[#706757]">
+        <span className="text-[11px] font-mono text-[#9c9486]">
           Currency: Indian Rupee ({CURRENCY.code} / {CURRENCY.symbol}) · Status: sample
         </span>
       </div>
 
       {/* 2. Step Progress Bar */}
-      <div className="mb-10 bg-white border border-[#1a3428]/15 rounded-sm p-3 shadow-2xs overflow-x-auto">
+      <div className="mb-10 bg-[#111e18] border border-white/10 rounded-sm p-3 overflow-x-auto">
         <div className="flex items-center justify-between min-w-[580px] text-xs">
           {stepsList.map((step, idx) => {
             const isCurrent = currentStep === step.id;
@@ -410,16 +410,16 @@ END:VCALENDAR`;
                 <span
                   className={`font-mono text-xs px-2 py-0.5 rounded-sm transition-colors ${
                     isCurrent
-                      ? 'bg-[#1a3428] text-white font-semibold'
+                      ? 'bg-[#d4895a] text-[#0b1410] font-semibold'
                       : isPassed
-                      ? 'bg-[#eadecb] text-[#1a3428] font-medium'
-                      : 'text-stone-400'
+                      ? 'bg-[#1c3328] text-[#ede7dc] border border-[#2a4236] font-medium'
+                      : 'text-[#7a7367]'
                   }`}
                 >
                   {step.label}
                 </span>
                 {idx < stepsList.length - 1 && (
-                  <span className="text-stone-300 font-mono">›</span>
+                  <span className="text-[#4a5b52] font-mono">›</span>
                 )}
               </div>
             );
@@ -429,57 +429,57 @@ END:VCALENDAR`;
 
       {/* 3. STEP 1: DATES & GUESTS */}
       {currentStep === 'dates-guests' && (
-        <div className="bg-white border border-[#1a3428]/15 rounded-sm p-6 sm:p-8 shadow-2xs space-y-6">
-          <div className="border-b border-[#1a3428]/10 pb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#c67d4e]">Step 1 of 7</span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#12241b] mt-1">
+        <div className="bg-[#111e18] border border-white/10 rounded-sm p-6 sm:p-8 space-y-6">
+          <div className="border-b border-white/10 pb-4">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#d4895a]">Step 1 of 7</span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f4efe6] mt-1">
               Select Stay Dates & Occupancy
             </h2>
-            <p className="text-xs text-[#554e43] mt-1">
+            <p className="text-xs text-[#c8c0b2] mt-1">
               Validate your demo reservation dates. Minimum stay: 1 night.
             </p>
           </div>
 
           {dateError && (
-            <div className="p-3 bg-rose-50 border border-rose-300 text-rose-800 rounded-sm text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="p-3 bg-rose-950/50 border border-rose-700/50 text-rose-200 rounded-sm text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
               <span>{dateError}</span>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#1e2320] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#ede7dc] mb-2">
                 Check-in Date
               </label>
               <input
                 type="date"
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
-                className="w-full text-sm px-3.5 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-sm px-3.5 py-2.5 bg-[#0b1410] text-[#f4efe6] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#1e2320] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#ede7dc] mb-2">
                 Check-out Date
               </label>
               <input
                 type="date"
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
-                className="w-full text-sm px-3.5 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-sm px-3.5 py-2.5 bg-[#0b1410] text-[#f4efe6] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#1e2320] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#ede7dc] mb-2">
                 Adults (Age 13+)
               </label>
               <select
                 value={adults}
                 onChange={(e) => setAdults(Number(e.target.value))}
-                className="w-full text-sm px-3.5 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-sm px-3.5 py-2.5 bg-[#0b1410] text-[#f4efe6] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               >
                 <option value={1}>1 Adult</option>
                 <option value={2}>2 Adults</option>
@@ -489,13 +489,13 @@ END:VCALENDAR`;
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#1e2320] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#ede7dc] mb-2">
                 Children (Under 13)
               </label>
               <select
                 value={children}
                 onChange={(e) => setChildren(Number(e.target.value))}
-                className="w-full text-sm px-3.5 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-sm px-3.5 py-2.5 bg-[#0b1410] text-[#f4efe6] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               >
                 <option value={0}>0 Children</option>
                 <option value={1}>1 Child</option>
@@ -504,17 +504,17 @@ END:VCALENDAR`;
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-between border-t border-[#1a3428]/10">
+          <div className="pt-4 flex items-center justify-between border-t border-white/10">
             <button
               onClick={onCloseToHome}
-              className="text-xs text-[#706757] hover:text-[#12241b] cursor-pointer"
+              className="text-xs text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
             >
               Cancel Demo
             </button>
             <button
               onClick={handleProceedFromDates}
               disabled={!!dateError}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#1a3428] hover:bg-[#12241b] text-white rounded-sm transition-colors disabled:opacity-40 cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] rounded-sm transition-colors disabled:opacity-40 cursor-pointer"
             >
               <span>Search Available Rooms</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -526,29 +526,29 @@ END:VCALENDAR`;
       {/* 4. STEP 2: AVAILABLE SAMPLE ROOMS */}
       {currentStep === 'room-selection' && (
         <div className="space-y-6">
-          <div className="bg-white border border-[#1a3428]/15 rounded-sm p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#111e18] border border-white/10 rounded-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#c67d4e]">Step 2 of 7</span>
-              <h2 className="font-serif text-2xl font-semibold text-[#12241b]">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#d4895a]">Step 2 of 7</span>
+              <h2 className="font-serif text-2xl font-semibold text-[#f4efe6]">
                 Select Available Sample Room
               </h2>
-              <p className="text-xs text-[#554e43] mt-0.5">
-                Dates: <strong className="text-[#12241b]">{checkIn}</strong> to <strong className="text-[#12241b]">{checkOut}</strong> · Guests: <strong className="text-[#12241b]">{adults + children}</strong>
+              <p className="text-xs text-[#c8c0b2] mt-0.5">
+                Dates: <strong className="text-[#f4efe6]">{checkIn}</strong> to <strong className="text-[#f4efe6]">{checkOut}</strong> · Guests: <strong className="text-[#f4efe6]">{adults + children}</strong>
               </p>
             </div>
             <button
               onClick={() => setCurrentStep('dates-guests')}
-              className="text-xs text-[#1a3428] hover:text-[#c67d4e] underline font-medium self-start sm:self-auto cursor-pointer"
+              className="text-xs text-[#d4895a] hover:text-[#e0986a] underline font-medium self-start sm:self-auto cursor-pointer"
             >
               Change Dates or Occupancy
             </button>
           </div>
 
           {soldOutAttemptRoom && (
-            <div className="p-4 bg-rose-50 border border-rose-300 rounded-sm text-xs text-rose-900 flex items-start gap-3 animate-in fade-in">
-              <ShieldAlert className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
+            <div className="p-4 bg-rose-950/50 border border-rose-700/50 rounded-sm text-xs text-rose-200 flex items-start gap-3 animate-in fade-in">
+              <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="font-semibold text-rose-950">
+                <strong className="font-semibold text-rose-100">
                   Demo Sold-Out Notice: {soldOutAttemptRoom.name}
                 </strong>
                 <p className="mt-1">
@@ -566,12 +566,12 @@ END:VCALENDAR`;
               return (
                 <div
                   key={room.id}
-                  className={`bg-white border rounded-sm overflow-hidden flex flex-col justify-between transition-all ${
+                  className={`bg-[#111e18] border rounded-sm overflow-hidden flex flex-col justify-between transition-all ${
                     !room.isAvailableSample
-                      ? 'border-rose-200 opacity-80'
+                      ? 'border-rose-700/40 opacity-85'
                       : !isCapacityFit
-                      ? 'border-stone-200 opacity-70'
-                      : 'border-[#1a3428]/20 shadow-2xs hover:shadow-md'
+                      ? 'border-white/10 opacity-75'
+                      : 'border-white/10 hover:border-[#d4895a]/40'
                   }`}
                 >
                   <div className="relative">
@@ -581,16 +581,16 @@ END:VCALENDAR`;
                       fallbackTitle={room.name}
                       aspectRatioClass="aspect-[16/10]"
                     />
-                    <div className="absolute top-3 left-3 bg-black/65 backdrop-blur-xs text-white px-2.5 py-1 text-xs font-mono rounded-sm">
+                    <div className="absolute top-3 left-3 bg-[#0b1410]/85 border border-white/10 backdrop-blur-xs text-[#f4efe6] px-2.5 py-1 text-xs font-mono rounded-sm">
                       {formatPrice(room.basePricePerNight)} / night
                     </div>
                     <div className="absolute top-3 right-3">
                       {room.isAvailableSample ? (
-                        <span className="bg-[#1a3428]/85 text-emerald-200 px-2 py-0.5 text-[11px] font-medium rounded-sm">
+                        <span className="bg-emerald-950/90 border border-emerald-700/60 text-emerald-200 px-2 py-0.5 text-[11px] font-medium rounded-sm">
                           Available
                         </span>
                       ) : (
-                        <span className="bg-rose-900/90 text-rose-200 px-2 py-0.5 text-[11px] font-medium rounded-sm">
+                        <span className="bg-rose-950/90 border border-rose-700/60 text-rose-200 px-2 py-0.5 text-[11px] font-medium rounded-sm">
                           Sold Out
                         </span>
                       )}
@@ -599,43 +599,43 @@ END:VCALENDAR`;
 
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 text-[11px] text-[#706757] font-mono uppercase tracking-wider mb-1">
+                      <div className="flex items-center gap-2 text-[11px] text-[#9c9486] font-mono uppercase tracking-wider mb-1">
                         <span>{room.viewType}</span>
                         <span aria-hidden="true">·</span>
                         <span>Capacity: {room.maxGuests} Guests</span>
                       </div>
 
-                      <h3 className="font-serif text-xl font-semibold text-[#12241b] mb-1.5">
+                      <h3 className="font-serif text-xl font-semibold text-[#f4efe6] mb-1.5">
                         {room.name}
                       </h3>
 
-                      <p className="text-xs text-[#554e43] leading-relaxed mb-3">
+                      <p className="text-xs text-[#c8c0b2] leading-relaxed mb-3">
                         {room.description}
                       </p>
 
                       {!isCapacityFit && (
-                        <div className="p-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-sm text-[11px] mb-3">
+                        <div className="p-2 bg-amber-950/40 border border-amber-600/40 text-amber-200 rounded-sm text-[11px] mb-3">
                           Selected occupancy ({totalGuests} guests) exceeds this room’s maximum capacity of {room.maxGuests}.
                         </div>
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-[#1a3428]/10 flex items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
                       <button
                         onClick={() => onOpenRoomModal(room)}
-                        className="text-xs text-[#1a3428] hover:text-[#c67d4e] font-semibold cursor-pointer"
+                        className="text-xs text-[#ede7dc] hover:text-[#d4895a] font-semibold cursor-pointer"
                       >
                         Quick Details
                       </button>
 
                       <button
                         onClick={() => handleSelectRoom(room)}
-                        className={`px-4 py-2 text-xs font-semibold rounded-sm transition-colors cursor-pointer ${
+                        className={`px-4 py-2 text-xs font-semibold rounded-sm transition-colors ${
                           !room.isAvailableSample
-                            ? 'bg-rose-900 text-white hover:bg-rose-950'
+                            ? 'bg-rose-950/80 text-rose-100 hover:bg-rose-900 border border-rose-700/50 cursor-pointer'
                             : !isCapacityFit
-                            ? 'bg-stone-300 text-stone-600 cursor-not-allowed'
-                            : 'bg-[#1a3428] hover:bg-[#12241b] text-white'
+                            ? 'bg-[#1a2420] text-[#7a7367] border border-white/5 cursor-not-allowed'
+                            : 'bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] cursor-pointer'
                         }`}
                       >
                         {!room.isAvailableSample
@@ -654,7 +654,7 @@ END:VCALENDAR`;
           <div className="flex items-center justify-between pt-4">
             <button
               onClick={() => setCurrentStep('dates-guests')}
-              className="flex items-center gap-1.5 text-xs text-[#706757] hover:text-[#12241b] cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Dates</span>
@@ -665,48 +665,48 @@ END:VCALENDAR`;
 
       {/* 5. STEP 3: ROOM SELECTION & ADD-ONS */}
       {currentStep === 'add-ons' && selectedRoom && (
-        <div className="bg-white border border-[#1a3428]/15 rounded-sm p-6 sm:p-8 shadow-2xs space-y-6">
-          <div className="border-b border-[#1a3428]/10 pb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#c67d4e]">Step 3 of 7</span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#12241b] mt-1">
+        <div className="bg-[#111e18] border border-white/10 rounded-sm p-6 sm:p-8 space-y-6">
+          <div className="border-b border-white/10 pb-4">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#d4895a]">Step 3 of 7</span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f4efe6] mt-1">
               Customize Your Stay Experience
             </h2>
-            <p className="text-xs text-[#554e43] mt-1">
-              Selected: <strong className="text-[#12241b]">{selectedRoom.name}</strong> ({formatPrice(selectedRoom.basePricePerNight)}/night) · {checkIn} to {checkOut}
+            <p className="text-xs text-[#c8c0b2] mt-1">
+              Selected: <strong className="text-[#f4efe6]">{selectedRoom.name}</strong> ({formatPrice(selectedRoom.basePricePerNight)}/night) · {checkIn} to {checkOut}
             </p>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1a3428]">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#ede7dc]">
               Optional Highland Enhancements (Explicit Charging Basis)
             </h3>
 
             {/* 1. Breakfast: per_guest_per_night */}
             <label className={`flex items-start gap-4 p-4 border rounded-sm cursor-pointer transition-colors ${
-              addOns.breakfast ? 'bg-[#f4efe6] border-[#1a3428]/30' : 'bg-white border-stone-200 hover:border-stone-300'
+              addOns.breakfast ? 'bg-[#162720] border-[#d4895a]/50' : 'bg-[#0e1914] border-white/10 hover:border-white/20'
             }`}>
               <input
                 type="checkbox"
                 checked={addOns.breakfast}
                 onChange={(e) => setAddOns({ ...addOns, breakfast: e.target.checked })}
-                className="mt-1 w-4 h-4 rounded-xs accent-[#1a3428]"
+                className="mt-1 w-4 h-4 rounded-xs accent-[#d4895a]"
               />
               <div className="flex-1">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Coffee className="w-4 h-4 text-[#c67d4e]" />
-                    <span className="text-xs font-semibold text-[#12241b]">
+                    <Coffee className="w-4 h-4 text-[#d4895a]" />
+                    <span className="text-xs font-semibold text-[#f4efe6]">
                       {PROPERTY_CONFIG.addOns.breakfast.name}
                     </span>
                   </div>
-                  <span className="text-xs font-mono font-semibold text-[#12241b]">
+                  <span className="text-xs font-mono font-semibold text-[#f4efe6]">
                     {formatPrice(PROPERTY_CONFIG.addOns.breakfast.price)} per guest / night
                   </span>
                 </div>
-                <p className="text-xs text-[#554e43] mt-1">
+                <p className="text-xs text-[#c8c0b2] mt-1">
                   {PROPERTY_CONFIG.addOns.breakfast.description}
                 </p>
-                <div className="text-[11px] font-mono text-[#706757] mt-1">
+                <div className="text-[11px] font-mono text-[#9c9486] mt-1">
                   Charging basis: per guest per night ({adults + children} guests × {quoteData?.nights || 1} nights)
                 </div>
               </div>
@@ -714,30 +714,30 @@ END:VCALENDAR`;
 
             {/* 2. Guided Trek Pass: per_guest_per_stay */}
             <label className={`flex items-start gap-4 p-4 border rounded-sm cursor-pointer transition-colors ${
-              addOns.guidedTrekPass ? 'bg-[#f4efe6] border-[#1a3428]/30' : 'bg-white border-stone-200 hover:border-stone-300'
+              addOns.guidedTrekPass ? 'bg-[#162720] border-[#d4895a]/50' : 'bg-[#0e1914] border-white/10 hover:border-white/20'
             }`}>
               <input
                 type="checkbox"
                 checked={addOns.guidedTrekPass}
                 onChange={(e) => setAddOns({ ...addOns, guidedTrekPass: e.target.checked })}
-                className="mt-1 w-4 h-4 rounded-xs accent-[#1a3428]"
+                className="mt-1 w-4 h-4 rounded-xs accent-[#d4895a]"
               />
               <div className="flex-1">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Mountain className="w-4 h-4 text-[#c67d4e]" />
-                    <span className="text-xs font-semibold text-[#12241b]">
+                    <Mountain className="w-4 h-4 text-[#d4895a]" />
+                    <span className="text-xs font-semibold text-[#f4efe6]">
                       {PROPERTY_CONFIG.addOns.guidedTrekPass.name}
                     </span>
                   </div>
-                  <span className="text-xs font-mono font-semibold text-[#12241b]">
+                  <span className="text-xs font-mono font-semibold text-[#f4efe6]">
                     {formatPrice(PROPERTY_CONFIG.addOns.guidedTrekPass.price)} per guest / stay
                   </span>
                 </div>
-                <p className="text-xs text-[#554e43] mt-1">
+                <p className="text-xs text-[#c8c0b2] mt-1">
                   {PROPERTY_CONFIG.addOns.guidedTrekPass.description}
                 </p>
-                <div className="text-[11px] font-mono text-[#706757] mt-1">
+                <div className="text-[11px] font-mono text-[#9c9486] mt-1">
                   Charging basis: per guest per stay ({adults + children} guests)
                 </div>
               </div>
@@ -745,47 +745,47 @@ END:VCALENDAR`;
 
             {/* 3. Seasoned Firewood: per_room_per_stay */}
             <label className={`flex items-start gap-4 p-4 border rounded-sm cursor-pointer transition-colors ${
-              addOns.firewoodBundle ? 'bg-[#f4efe6] border-[#1a3428]/30' : 'bg-white border-stone-200 hover:border-stone-300'
+              addOns.firewoodBundle ? 'bg-[#162720] border-[#d4895a]/50' : 'bg-[#0e1914] border-white/10 hover:border-white/20'
             }`}>
               <input
                 type="checkbox"
                 checked={addOns.firewoodBundle}
                 onChange={(e) => setAddOns({ ...addOns, firewoodBundle: e.target.checked })}
-                className="mt-1 w-4 h-4 rounded-xs accent-[#1a3428]"
+                className="mt-1 w-4 h-4 rounded-xs accent-[#d4895a]"
               />
               <div className="flex-1">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-[#c67d4e]" />
-                    <span className="text-xs font-semibold text-[#12241b]">
+                    <Flame className="w-4 h-4 text-[#d4895a]" />
+                    <span className="text-xs font-semibold text-[#f4efe6]">
                       {PROPERTY_CONFIG.addOns.firewoodBundle.name}
                     </span>
                   </div>
-                  <span className="text-xs font-mono font-semibold text-[#12241b]">
+                  <span className="text-xs font-mono font-semibold text-[#f4efe6]">
                     {formatPrice(PROPERTY_CONFIG.addOns.firewoodBundle.price)} per room / stay
                   </span>
                 </div>
-                <p className="text-xs text-[#554e43] mt-1">
+                <p className="text-xs text-[#c8c0b2] mt-1">
                   {PROPERTY_CONFIG.addOns.firewoodBundle.description}
                 </p>
-                <div className="text-[11px] font-mono text-[#706757] mt-1">
+                <div className="text-[11px] font-mono text-[#9c9486] mt-1">
                   Charging basis: per room per stay (1 bundle)
                 </div>
               </div>
             </label>
           </div>
 
-          <div className="pt-4 flex items-center justify-between border-t border-[#1a3428]/10">
+          <div className="pt-4 flex items-center justify-between border-t border-white/10">
             <button
               onClick={() => setCurrentStep('room-selection')}
-              className="flex items-center gap-1.5 text-xs text-[#706757] hover:text-[#12241b] cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Rooms</span>
             </button>
             <button
               onClick={handleProceedFromAddOns}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#1a3428] hover:bg-[#12241b] text-white rounded-sm transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] rounded-sm transition-colors cursor-pointer"
             >
               <span>View Itemized Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -796,83 +796,83 @@ END:VCALENDAR`;
 
       {/* 6. STEP 4: ITEMIZED QUOTE */}
       {currentStep === 'quote' && (
-        <div className="bg-white border border-[#1a3428]/15 rounded-sm p-6 sm:p-8 shadow-2xs space-y-6">
-          <div className="border-b border-[#1a3428]/10 pb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#c67d4e]">Step 4 of 7</span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#12241b] mt-1">
+        <div className="bg-[#111e18] border border-white/10 rounded-sm p-6 sm:p-8 space-y-6">
+          <div className="border-b border-white/10 pb-4">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#d4895a]">Step 4 of 7</span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f4efe6] mt-1">
               Transparent Itemized Quote
             </h2>
-            <p className="text-xs text-[#554e43] mt-1">
+            <p className="text-xs text-[#c8c0b2] mt-1">
               Verified quote totals calculated from sample nightly rates and explicit add-on charging bases.
             </p>
           </div>
 
           {isCalculatingQuote || !quoteData ? (
-            <div className="py-12 text-center text-xs text-[#706757] flex flex-col items-center justify-center gap-2">
-              <RefreshCw className="w-5 h-5 animate-spin text-[#c67d4e]" />
+            <div className="py-12 text-center text-xs text-[#9c9486] flex flex-col items-center justify-center gap-2">
+              <RefreshCw className="w-5 h-5 animate-spin text-[#d4895a]" />
               <span>Calculating itemized sample totals...</span>
             </div>
           ) : (
             <div className="space-y-6">
               
-              <div className="p-4 bg-[#f4efe6] rounded-sm text-xs text-[#554e43] flex flex-col sm:flex-row justify-between gap-2 border border-[#1a3428]/10">
+              <div className="p-4 bg-[#162720] rounded-sm text-xs text-[#c8c0b2] flex flex-col sm:flex-row justify-between gap-2 border border-white/10">
                 <div>
-                  <strong className="text-[#12241b]">{quoteData.roomName}</strong> · {quoteData.nights} Night{quoteData.nights > 1 ? 's' : ''} · {quoteData.guests.total} Guest{quoteData.guests.total > 1 ? 's' : ''}
+                  <strong className="text-[#f4efe6]">{quoteData.roomName}</strong> · {quoteData.nights} Night{quoteData.nights > 1 ? 's' : ''} · {quoteData.guests.total} Guest{quoteData.guests.total > 1 ? 's' : ''}
                 </div>
                 <div>
-                  Check-in: <strong className="text-[#12241b]">{quoteData.checkIn}</strong> · Check-out: <strong className="text-[#12241b]">{quoteData.checkOut}</strong>
+                  Check-in: <strong className="text-[#f4efe6]">{quoteData.checkIn}</strong> · Check-out: <strong className="text-[#f4efe6]">{quoteData.checkOut}</strong>
                 </div>
               </div>
 
               {/* Line Items Table */}
-              <div className="space-y-2 border-b border-[#1a3428]/10 pb-4">
+              <div className="space-y-2 border-b border-white/10 pb-4">
                 {quoteData.lineItems.map((item: any, i: number) => (
                   <div key={i} className="flex items-center justify-between text-xs py-1.5">
-                    <span className="text-[#554e43]">{item.description}</span>
-                    <span className="font-mono font-medium text-[#12241b]">{formatPrice(item.amount)}</span>
+                    <span className="text-[#c8c0b2]">{item.description}</span>
+                    <span className="font-mono font-medium text-[#f4efe6]">{formatPrice(item.amount)}</span>
                   </div>
                 ))}
               </div>
 
               {/* Subtotal & Total */}
               <div className="space-y-2 pt-1 text-xs">
-                <div className="flex items-center justify-between text-[#706757]">
+                <div className="flex items-center justify-between text-[#9c9486]">
                   <span>Subtotal</span>
                   <span className="font-mono">{formatPrice(quoteData.subtotal)}</span>
                 </div>
-                <div className="flex items-center justify-between text-[#706757]">
+                <div className="flex items-center justify-between text-[#9c9486]">
                   <span>Taxes & Statutory Levies</span>
-                  <span className="font-mono text-emerald-800 font-medium">Not configured (₹0)</span>
+                  <span className="font-mono text-emerald-400 font-medium">Not configured (₹0)</span>
                 </div>
-                <div className="pt-3 border-t border-[#1a3428]/20 flex items-center justify-between text-base sm:text-lg font-semibold text-[#12241b]">
+                <div className="pt-3 border-t border-white/15 flex items-center justify-between text-base sm:text-lg font-semibold text-[#f4efe6]">
                   <span className="font-serif">Total Demo Amount</span>
-                  <span className="font-mono text-xl text-[#1a3428]">{formatPrice(quoteData.total)} {CURRENCY.code}</span>
+                  <span className="font-mono text-xl text-[#d4895a]">{formatPrice(quoteData.total)} {CURRENCY.code}</span>
                 </div>
               </div>
 
               {/* Mandatory Disclaimers */}
-              <div className="p-3 bg-[#eadecb]/40 border border-[#c67d4e]/30 rounded-sm text-[11px] text-[#554e43] space-y-1">
+              <div className="p-3 bg-[#162720] border border-[#d4895a]/30 rounded-sm text-[11px] text-[#c8c0b2] space-y-1">
                 <p>
-                  <strong>Illustrative Amounts:</strong> All prices shown are sample figures in Indian Rupee (INR).
+                  <strong className="text-[#f4efe6]">Illustrative Amounts:</strong> All prices shown are sample figures in Indian Rupee (INR).
                 </p>
                 <p>
-                  <strong>Tax Notice:</strong> Taxes and statutory fees are not configured pending client tax registration rules.
+                  <strong className="text-[#f4efe6]">Tax Notice:</strong> Taxes and statutory fees are not configured pending client tax registration rules.
                 </p>
               </div>
             </div>
           )}
 
-          <div className="pt-4 flex items-center justify-between border-t border-[#1a3428]/10">
+          <div className="pt-4 flex items-center justify-between border-t border-white/10">
             <button
               onClick={() => setCurrentStep('add-ons')}
-              className="flex items-center gap-1.5 text-xs text-[#706757] hover:text-[#12241b] cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Add-ons</span>
             </button>
             <button
               onClick={handleProceedFromQuote}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#1a3428] hover:bg-[#12241b] text-white rounded-sm transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] rounded-sm transition-colors cursor-pointer"
             >
               <span>Continue to Guest Details</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -883,14 +883,14 @@ END:VCALENDAR`;
 
       {/* 7. STEP 5: GUEST DETAILS */}
       {currentStep === 'guest-details' && (
-        <form onSubmit={handleProceedFromGuest} className="bg-white border border-[#1a3428]/15 rounded-sm p-6 sm:p-8 shadow-2xs space-y-6">
-          <div className="border-b border-[#1a3428]/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <form onSubmit={handleProceedFromGuest} className="bg-[#111e18] border border-white/10 rounded-sm p-6 sm:p-8 space-y-6">
+          <div className="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#c67d4e]">Step 5 of 7</span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#12241b] mt-1">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#d4895a]">Step 5 of 7</span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f4efe6] mt-1">
                 Guest Information (Demo Simulation)
               </h2>
-              <p className="text-xs text-[#554e43] mt-0.5">
+              <p className="text-xs text-[#c8c0b2] mt-0.5">
                 Use fictional guest details for demonstrations. No real messages or records are created.
               </p>
             </div>
@@ -898,23 +898,23 @@ END:VCALENDAR`;
             <button
               type="button"
               onClick={handleAutofillDemoGuest}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#eadecb] text-[#1a3428] hover:bg-[#d8cbb5] rounded-sm transition-colors cursor-pointer self-start sm:self-auto"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#162720] text-[#ede7dc] hover:bg-[#1e352b] border border-white/15 rounded-sm transition-colors cursor-pointer self-start sm:self-auto"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#c67d4e]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#d4895a]" />
               <span>Fill Fictional Demo Guest</span>
             </button>
           </div>
 
           {guestError && (
-            <div className="p-3 bg-rose-50 border border-rose-300 text-rose-800 rounded-sm text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="p-3 bg-rose-950/50 border border-rose-700/50 text-rose-200 rounded-sm text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
               <span>{guestError}</span>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                 First Name *
               </label>
               <input
@@ -923,12 +923,12 @@ END:VCALENDAR`;
                 value={guestDetails.firstName}
                 onChange={(e) => setGuestDetails({ ...guestDetails, firstName: e.target.value })}
                 placeholder="e.g. Aarav"
-                className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                 Last Name *
               </label>
               <input
@@ -937,12 +937,12 @@ END:VCALENDAR`;
                 value={guestDetails.lastName}
                 onChange={(e) => setGuestDetails({ ...guestDetails, lastName: e.target.value })}
                 placeholder="e.g. Menon"
-                className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                 Email Address *
               </label>
               <input
@@ -951,12 +951,12 @@ END:VCALENDAR`;
                 value={guestDetails.email}
                 onChange={(e) => setGuestDetails({ ...guestDetails, email: e.target.value })}
                 placeholder="guest@example.com"
-                className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                 Phone Number
               </label>
               <input
@@ -964,13 +964,13 @@ END:VCALENDAR`;
                 value={guestDetails.phone}
                 onChange={(e) => setGuestDetails({ ...guestDetails, phone: e.target.value })}
                 placeholder="+91 98765 43210"
-                className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
               Dietary Requirements or Allergies
             </label>
             <input
@@ -978,12 +978,12 @@ END:VCALENDAR`;
               value={guestDetails.dietaryNotes}
               onChange={(e) => setGuestDetails({ ...guestDetails, dietaryNotes: e.target.value })}
               placeholder="e.g. Vegetarian, morning tea preferences"
-              className="w-full text-xs px-3 py-2 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+              className="w-full text-xs px-3 py-2 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
               Arrival & Trek Inquiry Notes
             </label>
             <textarea
@@ -991,22 +991,22 @@ END:VCALENDAR`;
               value={guestDetails.arrivalNotes}
               onChange={(e) => setGuestDetails({ ...guestDetails, arrivalNotes: e.target.value })}
               placeholder="e.g. Interested in morning guided treks..."
-              className="w-full text-xs px-3 py-2 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+              className="w-full text-xs px-3 py-2 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
             />
           </div>
 
-          <div className="pt-4 flex items-center justify-between border-t border-[#1a3428]/10">
+          <div className="pt-4 flex items-center justify-between border-t border-white/10">
             <button
               type="button"
               onClick={() => setCurrentStep('quote')}
-              className="flex items-center gap-1.5 text-xs text-[#706757] hover:text-[#12241b] cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Quote</span>
             </button>
             <button
               type="submit"
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#1a3428] hover:bg-[#12241b] text-white rounded-sm transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] rounded-sm transition-colors cursor-pointer"
             >
               <span>Continue to Payment Simulation</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -1017,27 +1017,27 @@ END:VCALENDAR`;
 
       {/* 8. STEP 6: SIMULATED PAYMENT */}
       {currentStep === 'simulated-payment' && quoteData && (
-        <form onSubmit={handleSubmitPayment} className="bg-white border border-[#1a3428]/15 rounded-sm p-6 sm:p-8 shadow-2xs space-y-6">
-          <div className="border-b border-[#1a3428]/10 pb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#c67d4e]">Step 6 of 7</span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#12241b] mt-1">
+        <form onSubmit={handleSubmitPayment} className="bg-[#111e18] border border-white/10 rounded-sm p-6 sm:p-8 space-y-6">
+          <div className="border-b border-white/10 pb-4">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#d4895a]">Step 6 of 7</span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#f4efe6] mt-1">
               Simulated Payment Authorization
             </h2>
-            <p className="text-xs text-[#554e43] mt-0.5">
-              Simulate checkout authorization for <strong className="text-[#12241b]">{formatPrice(quoteData.total)} {CURRENCY.code}</strong>.
+            <p className="text-xs text-[#c8c0b2] mt-0.5">
+              Simulate checkout authorization for <strong className="text-[#f4efe6]">{formatPrice(quoteData.total)} {CURRENCY.code}</strong>.
             </p>
           </div>
 
           {/* Test State Simulator Controls */}
-          <div className="p-4 bg-[#f4efe6] border border-[#1a3428]/20 rounded-sm space-y-2">
+          <div className="p-4 bg-[#162720] border border-white/10 rounded-sm space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#12241b]">
+              <span className="text-xs font-semibold text-[#f4efe6]">
                 Payment Mode Simulator:
               </span>
               <button
                 type="button"
                 onClick={handleAutofillCard}
-                className="text-[11px] text-[#c67d4e] hover:text-[#a05a2f] font-medium underline cursor-pointer"
+                className="text-[11px] text-[#d4895a] hover:text-[#e0986a] font-medium underline cursor-pointer"
               >
                 Autofill Test Card
               </button>
@@ -1052,8 +1052,8 @@ END:VCALENDAR`;
                 }}
                 className={`py-2 px-3 rounded-xs font-medium border text-center transition-colors cursor-pointer ${
                   paymentOutcomeSimulation === 'success'
-                    ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
-                    : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                    ? 'bg-emerald-800 text-white border-emerald-600 shadow-xs'
+                    : 'bg-[#0b1410] text-[#c8c0b2] border-[#2a4236] hover:bg-[#111e18]'
                 }`}
               >
                 ✓ Simulate Payment SUCCESS
@@ -1064,24 +1064,24 @@ END:VCALENDAR`;
                 onClick={() => setPaymentOutcomeSimulation('failure')}
                 className={`py-2 px-3 rounded-xs font-medium border text-center transition-colors cursor-pointer ${
                   paymentOutcomeSimulation === 'failure'
-                    ? 'bg-rose-900 text-white border-rose-950 shadow-xs'
-                    : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                    ? 'bg-rose-900 text-white border-rose-700 shadow-xs'
+                    : 'bg-[#0b1410] text-[#c8c0b2] border-[#2a4236] hover:bg-[#111e18]'
                 }`}
               >
                 ✕ Simulate Payment FAILURE (Test Decline)
               </button>
             </div>
 
-            <p className="text-[11px] text-[#706757]">
-              Current active state: <strong className="text-[#12241b]">{paymentOutcomeSimulation === 'success' ? 'Payment Will Succeed' : 'Payment Will Trigger Decline Error'}</strong>.
+            <p className="text-[11px] text-[#9c9486]">
+              Current active state: <strong className="text-[#f4efe6]">{paymentOutcomeSimulation === 'success' ? 'Payment Will Succeed' : 'Payment Will Trigger Decline Error'}</strong>.
             </p>
           </div>
 
           {paymentError && (
-            <div className="p-4 bg-rose-50 border border-rose-300 text-rose-900 rounded-sm text-xs flex items-start gap-2.5 animate-in fade-in">
-              <AlertCircle className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
+            <div className="p-4 bg-rose-950/50 border border-rose-700/50 text-rose-200 rounded-sm text-xs flex items-start gap-2.5 animate-in fade-in">
+              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="font-semibold text-rose-950">Payment Authorization Failed (Demo Simulation)</strong>
+                <strong className="font-semibold text-rose-100">Payment Authorization Failed (Demo Simulation)</strong>
                 <p className="mt-1 leading-relaxed">{paymentError}</p>
               </div>
             </div>
@@ -1089,7 +1089,7 @@ END:VCALENDAR`;
 
           <div className="space-y-4">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                 Name on Card (Demo)
               </label>
               <input
@@ -1097,12 +1097,12 @@ END:VCALENDAR`;
                 required
                 value={paymentForm.cardholderName}
                 onChange={(e) => setPaymentForm({ ...paymentForm, cardholderName: e.target.value })}
-                className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428]"
+                className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                 Test Card Number
               </label>
               <div className="relative">
@@ -1112,15 +1112,15 @@ END:VCALENDAR`;
                   value={paymentForm.cardNumber}
                   onChange={(e) => setPaymentForm({ ...paymentForm, cardNumber: e.target.value })}
                   placeholder="4111 2222 3333 4444"
-                  className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428] font-mono"
+                  className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a] font-mono"
                 />
-                <CreditCard className="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2" />
+                <CreditCard className="w-4 h-4 text-[#7a7367] absolute right-3 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                   Expiry
                 </label>
                 <input
@@ -1129,12 +1129,12 @@ END:VCALENDAR`;
                   value={paymentForm.expiry}
                   onChange={(e) => setPaymentForm({ ...paymentForm, expiry: e.target.value })}
                   placeholder="MM/YY"
-                  className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428] font-mono text-center"
+                  className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a] font-mono text-center"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                   CVV
                 </label>
                 <input
@@ -1143,12 +1143,12 @@ END:VCALENDAR`;
                   value={paymentForm.cvv}
                   onChange={(e) => setPaymentForm({ ...paymentForm, cvv: e.target.value })}
                   placeholder="3-digit"
-                  className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428] font-mono text-center"
+                  className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a] font-mono text-center"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1e2320] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#ede7dc] mb-1">
                   PIN / Code
                 </label>
                 <input
@@ -1156,18 +1156,18 @@ END:VCALENDAR`;
                   required
                   value={paymentForm.postalCode}
                   onChange={(e) => setPaymentForm({ ...paymentForm, postalCode: e.target.value })}
-                  className="w-full text-xs px-3 py-2.5 bg-[#fbf9f4] border border-[#1a3428]/20 rounded-sm focus:outline-none focus:border-[#1a3428] text-center"
+                  className="w-full text-xs px-3 py-2.5 bg-[#0b1410] text-[#f4efe6] placeholder:text-[#7a7367] border border-[#2a4236] rounded-sm focus:outline-none focus:border-[#d4895a] text-center"
                 />
               </div>
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-between border-t border-[#1a3428]/10">
+          <div className="pt-4 flex items-center justify-between border-t border-white/10">
             <button
               type="button"
               onClick={() => setCurrentStep('guest-details')}
               disabled={isProcessingPayment}
-              className="flex items-center gap-1.5 text-xs text-[#706757] hover:text-[#12241b] cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Guest Details</span>
@@ -1176,11 +1176,11 @@ END:VCALENDAR`;
             <button
               type="submit"
               disabled={isProcessingPayment}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#1a3428] hover:bg-[#12241b] text-white rounded-sm transition-colors cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-semibold bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] rounded-sm transition-colors cursor-pointer disabled:opacity-50"
             >
               {isProcessingPayment ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c67d4e]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0b1410]" />
                   <span>Authorizing Simulated Payment...</span>
                 </>
               ) : (
@@ -1196,113 +1196,113 @@ END:VCALENDAR`;
 
       {/* 9. STEP 7: DEMO CONFIRMATION */}
       {currentStep === 'confirmation' && quoteData && (
-        <div className="bg-white border border-[#1a3428]/15 rounded-sm p-6 sm:p-10 shadow-xl space-y-8 animate-in zoom-in-95 duration-200">
+        <div className="bg-[#111e18] border border-white/10 rounded-sm p-6 sm:p-10 shadow-xl space-y-8 animate-in zoom-in-95 duration-200">
           
           <div className="text-center max-w-lg mx-auto space-y-2">
-            <div className="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 bg-emerald-950/70 border border-emerald-700/50 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-3">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <span className="text-xs font-mono uppercase tracking-wider text-[#c67d4e] font-semibold">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#d4895a] font-semibold">
               Demo Reservation Confirmed (Status: sample)
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#12241b] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#f4efe6] tracking-tight">
               Simulated Booking Acknowledgment
             </h2>
-            <p className="text-xs text-[#554e43]">
+            <p className="text-xs text-[#c8c0b2]">
               A complete demo summary has been generated for your review. No charge has been made to any financial account.
             </p>
           </div>
 
-          <div className="p-6 bg-[#f4efe6] border border-[#1a3428]/15 rounded-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+          <div className="p-6 bg-[#162720] border border-white/10 rounded-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-[#706757]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[#9c9486]">
                 Booking Reference
               </div>
-              <div className="font-mono text-xl font-bold text-[#12241b] mt-0.5">
+              <div className="font-mono text-xl font-bold text-[#f4efe6] mt-0.5">
                 {confirmationCode}
               </div>
             </div>
 
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-[#706757]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[#9c9486]">
                 Selected Room
               </div>
-              <div className="text-xs font-semibold text-[#12241b] mt-0.5">
+              <div className="text-xs font-semibold text-[#f4efe6] mt-0.5">
                 {selectedRoom?.name}
               </div>
-              <div className="text-[11px] text-[#706757]">
+              <div className="text-[11px] text-[#9c9486]">
                 {quoteData.nights} Night Stay ({checkIn} – {checkOut})
               </div>
             </div>
 
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-[#706757]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[#9c9486]">
                 Demo Total Authorized
               </div>
-              <div className="font-mono text-xl font-bold text-[#1a3428] mt-0.5">
+              <div className="font-mono text-xl font-bold text-[#d4895a] mt-0.5">
                 {formatPrice(quoteData.total)} {CURRENCY.code}
               </div>
-              <div className="text-[11px] text-[#706757]">
+              <div className="text-[11px] text-[#9c9486]">
                 Simulated Payment Confirmed
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-[#1a3428]/10 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-white/10 text-xs">
             <div>
-              <h3 className="font-serif text-lg font-semibold text-[#12241b] mb-2">
+              <h3 className="font-serif text-lg font-semibold text-[#f4efe6] mb-2">
                 Fictional Guest Profile
               </h3>
-              <div className="space-y-1 text-[#554e43]">
-                <p><strong>Primary Guest:</strong> {guestDetails.firstName} {guestDetails.lastName}</p>
-                <p><strong>Email:</strong> {guestDetails.email}</p>
-                <p><strong>Phone:</strong> {guestDetails.phone || 'None provided'}</p>
-                <p><strong>Dietary Preferences:</strong> {guestDetails.dietaryNotes || 'Standard provisions'}</p>
-                <p><strong>Check-in Window:</strong> 03:00 PM – 07:00 PM (Draft policy)</p>
-                <p><strong>Check-out Time:</strong> 11:00 AM (Draft policy)</p>
+              <div className="space-y-1 text-[#c8c0b2]">
+                <p><strong className="text-[#ede7dc]">Primary Guest:</strong> {guestDetails.firstName} {guestDetails.lastName}</p>
+                <p><strong className="text-[#ede7dc]">Email:</strong> {guestDetails.email}</p>
+                <p><strong className="text-[#ede7dc]">Phone:</strong> {guestDetails.phone || 'None provided'}</p>
+                <p><strong className="text-[#ede7dc]">Dietary Preferences:</strong> {guestDetails.dietaryNotes || 'Standard provisions'}</p>
+                <p><strong className="text-[#ede7dc]">Check-in Window:</strong> 03:00 PM – 07:00 PM (Draft policy)</p>
+                <p><strong className="text-[#ede7dc]">Check-out Time:</strong> 11:00 AM (Draft policy)</p>
               </div>
             </div>
 
             <div>
-              <h3 className="font-serif text-lg font-semibold text-[#12241b] mb-2">
+              <h3 className="font-serif text-lg font-semibold text-[#f4efe6] mb-2">
                 Itemized Summary ({CURRENCY.code})
               </h3>
-              <div className="space-y-1.5 text-[#554e43]">
+              <div className="space-y-1.5 text-[#c8c0b2]">
                 {quoteData.lineItems.map((li: any, i: number) => (
                   <div key={i} className="flex justify-between py-0.5">
                     <span>{li.description}</span>
-                    <span className="font-mono font-medium">{formatPrice(li.amount)}</span>
+                    <span className="font-mono font-medium text-[#ede7dc]">{formatPrice(li.amount)}</span>
                   </div>
                 ))}
-                <div className="pt-2 border-t border-[#1a3428]/10 flex justify-between font-semibold text-[#12241b]">
+                <div className="pt-2 border-t border-white/10 flex justify-between font-semibold text-[#f4efe6]">
                   <span>Total Simulated Paid</span>
-                  <span className="font-mono">{formatPrice(quoteData.total)} {CURRENCY.code}</span>
+                  <span className="font-mono text-[#d4895a]">{formatPrice(quoteData.total)} {CURRENCY.code}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#1a3428]/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={handleDownloadReceipt}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#f4efe6] hover:bg-[#eadecb] text-[#12241b] border border-[#1a3428]/15 rounded-sm transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#162720] hover:bg-[#1e352b] text-[#ede7dc] border border-white/15 rounded-sm transition-colors cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-[#c67d4e]" />
+                <Download className="w-3.5 h-3.5 text-[#d4895a]" />
                 <span>Download Receipt (.txt)</span>
               </button>
 
               <button
                 onClick={handleDownloadICS}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#f4efe6] hover:bg-[#eadecb] text-[#12241b] border border-[#1a3428]/15 rounded-sm transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#162720] hover:bg-[#1e352b] text-[#ede7dc] border border-white/15 rounded-sm transition-colors cursor-pointer"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#c67d4e]" />
+                <Calendar className="w-3.5 h-3.5 text-[#d4895a]" />
                 <span>Export Calendar (.ics)</span>
               </button>
 
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#706757] hover:text-[#12241b] cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#9c9486] hover:text-[#f4efe6] cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print</span>
@@ -1311,7 +1311,7 @@ END:VCALENDAR`;
 
             <button
               onClick={onCloseToHome}
-              className="px-6 py-2 text-xs font-semibold bg-[#1a3428] hover:bg-[#12241b] text-white rounded-sm transition-colors cursor-pointer"
+              className="px-6 py-2 text-xs font-semibold bg-[#d4895a] hover:bg-[#e0986a] text-[#0b1410] rounded-sm transition-colors cursor-pointer"
             >
               Return to Prototype Home
             </button>
